@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (
+  await getCollection('posts', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  )
+).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<BaseLayout>
+  <h1>記事一覧</h1>
+  <div class="post-list">
+    {posts.map((post) => (
+      <PostCard
+        id={post.id}
+        title={post.data.title}
+        description={post.data.description}
+        publishedAt={post.data.publishedAt}
+        tags={post.data.tags}
+      />
+    ))}
+  </div>
+  {posts.length === 0 && <p class="empty">まだ記事がありません。</p>}
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-list {
+    margin-top: 1rem;
+  }
+
+  .empty {
+    color: var(--color-muted);
+    margin-top: 2rem;
+  }
+</style>

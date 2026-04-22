@@ -1,0 +1,37 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.29.4
+    hooks:
+      - id: typos
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: npx eslint --fix
+        language: system
+        files: \.(ts|tsx|astro|mjs|cjs|js)$
+
+      - id: prettier
+        name: prettier
+        entry: npx prettier --write
+        language: system
+        files: \.(ts|tsx|astro|md|mdx|json|yml|yaml|css)$
+
+      - id: textlint
+        name: textlint
+        entry: npx textlint
+        language: system
+        files: ^src/content/.*\.(md|mdx)$
+
+      - id: astro-check
+        name: astro check
+        entry: npx astro check
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

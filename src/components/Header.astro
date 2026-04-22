@@ -1,0 +1,55 @@
+---
+import { SITE_TITLE } from '../consts';
+---
+
+<header>
+  <nav>
+    <a href="/" class="site-title">{SITE_TITLE}</a>
+    <ul>
+      <li><a href="/">記事一覧</a></li>
+      <li><a href="/tags">タグ</a></li>
+      <li><a href="/search">検索</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.75rem var(--spacing);
+  }
+
+  nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .site-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+    margin-left: auto;
+  }
+
+  ul a {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  ul a:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+</style>

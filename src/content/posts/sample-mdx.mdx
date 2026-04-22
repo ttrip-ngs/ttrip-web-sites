@@ -1,0 +1,44 @@
+---
+title: MDX サンプル記事
+description: MDX（Markdown + JSX）の機能を確認するためのサンプル記事です。コードブロックや表などを含みます。
+publishedAt: 2026-04-22
+tags:
+  - MDX
+  - サンプル
+draft: true
+---
+
+これは MDX のサンプル記事です（`draft: true` のため本番では非表示）。
+
+## コードブロック
+
+```typescript
+interface Post {
+  title: string;
+  publishedAt: Date;
+  tags: string[];
+}
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('ja-JP');
+}
+```
+
+## 表
+
+| 機能 | 説明 |
+| --- | --- |
+| Pagefind | ビルド時インデックス生成の全文検索 |
+| Giscus | GitHub Discussions ベースのコメント |
+| Shiki | シンタックスハイライト |
+
+## 引用
+
+> Astro は「コンテンツ中心の Web サイト」を作るための最良の選択肢です。
+
+## 箇条書き
+
+- アイテム1
+- アイテム2
+  - ネストされたアイテム
+- アイテム3

@@ -1,0 +1,15 @@
+---
+import { CF_WEB_ANALYTICS_TOKEN } from '../consts';
+
+// 本番環境かつトークンが設定されている場合のみ有効化
+const isEnabled = import.meta.env.PROD && CF_WEB_ANALYTICS_TOKEN;
+---
+
+{isEnabled && (
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN })}
+    is:inline
+  ></script>
+)}

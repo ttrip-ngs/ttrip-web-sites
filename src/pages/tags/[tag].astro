@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  );
+
+  const tagSet = new Set(posts.flatMap((post) => post.data.tags));
+
+  return [...tagSet].map((tag) => ({
+    params: { tag },
+    props: {
+      posts: posts
+        .filter((post) => post.data.tags.includes(tag))
+        .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()),
+    },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`} description={`${tag} タグの記事一覧`}>
+  <h1>#{tag}</h1>
+  <p class="count">{posts.length} 件の記事</p>
+  <div class="post-list">
+    {posts.map((post) => (
+      <PostCard
+        id={post.id}
+        title={post.data.title}
+        description={post.data.description}
+        publishedAt={post.data.publishedAt}
+        tags={post.data.tags}
+      />
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .count {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-list {
+    margin-top: 1rem;
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+// Pagefind UI - ビルド後に dist/pagefind/ が生成される
+// ローカル dev では検索は動作しない（npm run preview または本番でのみ動作）
+---
+
+<div id="search"></div>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script src="/pagefind/pagefind-ui.js" is:inline></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      translations: {
+        placeholder: '記事を検索...',
+        zero_results: '[QUERY] に一致する記事は見つかりませんでした',
+      },
+    });
+  });
+</script>

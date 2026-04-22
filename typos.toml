@@ -1,0 +1,5 @@
+[files]
+extend-exclude = ["node_modules", "dist", ".astro", ".wrangler"]
+
+[default]
+extend-ignore-identifiers-re = []

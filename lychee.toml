@@ -1,0 +1,12 @@
+[main]
+# 外部リンクは週次チェックで対応するため、CI では内部リンクのみ
+include_verbatim = true
+exclude_all_private = true
+
+[output]
+verbose = false
+
+[[exclude]]
+# 実在しないプレースホルダ URL
+pattern = 'yourdomain\.com'
+pattern = 'pages\.dev'
